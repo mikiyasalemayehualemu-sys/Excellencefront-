@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-cream-light dark:bg-coffee-900 text-coffee-900 dark:text-cream-light font-sans overflow-x-hidden relative transition-colors duration-700;
+  }
+
+  /* Grainy texture overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/asfalt-light.png');
+    @apply opacity-[0.03] dark:opacity-[0.05] pointer-events-none z-[9999];
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif tracking-tight dark:text-cream-light transition-colors duration-500;
+  }
+
+  p {
+    @apply font-sans leading-relaxed text-coffee-700/80 dark:text-cream-dark/80;
+  }
+
+  .font-vibe {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+  }
+
+  .kicker {
+    @apply text-accent font-bold tracking-[0.4em] md:tracking-[0.6em] uppercase text-[10px] md:text-sm mb-4 block;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-8 py-3.5 rounded-full font-semibold transition-all duration-500 relative overflow-hidden;
+  }
+
+  .btn-primary {
+    @apply bg-accent/90 text-white hover:bg-accent shadow-lg hover:shadow-accent/10 active:scale-95 border-none px-10 py-4 text-sm md:text-base tracking-wide backdrop-blur-sm;
+  }
+
+  .btn-blend {
+    @apply bg-coffee-200/20 dark:bg-white/5 backdrop-blur-md text-coffee-800/80 dark:text-cream-light/80 border border-coffee-200/30 dark:border-white/10 hover:bg-coffee-200/30 dark:hover:bg-white/10 active:scale-95 px-10 py-4 text-sm md:text-base tracking-wide transition-all duration-500;
+  }
+
+  .btn-secondary {
+    @apply bg-white/10 dark:bg-apple-silver/10 backdrop-blur-md text-coffee-800 dark:text-cream-light border border-coffee-200/50 dark:border-coffee-700/50 hover:bg-white/20 dark:hover:bg-coffee-800/40 active:scale-95 px-10 py-4 text-sm md:text-base tracking-wide;
+  }
+
+  .glass {
+    @apply backdrop-blur-xl bg-cream-light/80 dark:bg-coffee-900/80 border-b border-coffee-100 dark:border-coffee-800 transition-all duration-500;
+  }
+
+  .card {
+    @apply bg-white/40 dark:bg-coffee-900/40 backdrop-blur-2xl rounded-[2rem] md:rounded-[3rem] border border-white/20 dark:border-white/5 transition-all duration-700 overflow-hidden;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+
+    &:hover {
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    }
+  }
+
+  .modern-card {
+    @apply bg-transparent border border-coffee-200/30 dark:border-coffee-700/30 rounded-3xl p-8 hover:border-accent/50 transition-all duration-500;
+  }
+
+  .smoke-particle {
+    @apply absolute w-1 h-1 bg-coffee-300 dark:bg-coffee-400 rounded-full blur-sm opacity-0;
+  }
+}
+
+/* Custom scrollbar for coffee vibe */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cream-dark dark:bg-coffee-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-coffee-400 dark:bg-coffee-600 rounded-full hover:bg-coffee-500 dark:hover:bg-coffee-500;
+}
